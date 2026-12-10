@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-232646-9553-PlouffeFccShellOrbitGeneratingFunction",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\geq 0$, let $A(n)$ be the number of orbits of the full point group on the vertices at contact-graph distance $n$ from the origin of the face-centered cubic lattice. Prove Plouffe’s identity of formal power series\n\n$$\n\\sum_{n=0}^{\\infty} A(n)X^n=\\frac{1-X^5}{(1-X)(1-X^2)^2(1-X^3)}.\n$$",
+          "title": "Plouffe’s generating function for face-centered cubic shell orbits",
+          "value": "The identity counts symmetry-inequivalent sites in each coordination shell of the face-centered cubic lattice. Its coefficients give an exact enumeration for every shell radius."
+        },
+        "zh": {
+          "statement": "对每个 $n\\geq 0$，令 $A(n)$ 为面心立方晶格中与原点的接触图距离恰为 $n$ 的顶点在完整点群作用下的轨道数。证明 Plouffe 的形式幂级数恒等式\n\n$$\n\\sum_{n=0}^{\\infty} A(n)X^n=\\frac{1-X^5}{(1-X)(1-X^2)^2(1-X^3)}.\n$$",
+          "title": "Plouffe 关于面心立方晶格配位壳层轨道的生成函数",
+          "value": "该恒等式枚举面心立方晶格各配位壳层中按完整点群区分的格点轨道。其系数给出每个壳层半径对应的精确轨道数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simon Plouffe"
+        ],
+        "locator": "OEIS A008368, FORMULA, with the sequence description and OFFSET specifying the counts and indexing",
+        "path": "README.md",
+        "prior_credit": "The FORMULA entry attributes the generating function conjecture to Simon Plouffe. The A008368 entry lists N. J. A. Sloane and J. H. Conway as its authors and links their 1997 paper on coordination sequences.",
+        "revision": "caac1f3b2231e2469a4a71da172bab8faa3fbbfe",
+        "sha256": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271"
+      },
+      "state": "preparing",
+      "target_digest": "69a1e15236ddd881ce5b746a20298ec45da8a663be8941a53e958b8e0ce6e3f4"
+    }
+  }
 }
