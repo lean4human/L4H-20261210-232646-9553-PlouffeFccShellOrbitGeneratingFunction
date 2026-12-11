@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Use the realization $L=\\{(x_1,x_2,x_3)\\in\\mathbb{Z}^3:x_1+x_2+x_3\\equiv 0\\pmod{2}\\}$.",
+      "id": "fcc-lattice",
+      "lean_fragment": "let L := {x : Fin 3 → ℤ // (∑ i, x i) % 2 = 0}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The contacts are the displacements $\\pm e_i\\pm e_j$ with $1\\leq i<j\\leq 3$, where the $e_i$ are coordinate unit vectors and the signs are independent.",
+      "id": "contact-steps",
+      "lean_fragment": "Adj := fun x y =>\n        (|(y.1 0 - x.1 0)| = 1 ∧ |(y.1 1 - x.1 1)| = 1 ∧ y.1 2 = x.1 2) ∨\n        (|(y.1 0 - x.1 0)| = 1 ∧ y.1 1 = x.1 1 ∧ |(y.1 2 - x.1 2)| = 1) ∨\n        (y.1 0 = x.1 0 ∧ |(y.1 1 - x.1 1)| = 1 ∧ |(y.1 2 - x.1 2)| = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\geq 0$, let $A(n)$ be the number of orbits of the full point group on the vertices at contact-graph distance $n$ from the origin of the face-centered cubic lattice.",
+      "id": "shell-radius",
+      "lean_fragment": "let Shell (n : ℕ) := {x : L // d x = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full point group consists of the 48 signed coordinate permutations, including reflections. Its action has the form $x\\mapsto (\\varepsilon_i x_{\\pi(i)})_{i=1}^3$ with $\\pi\\in S_3$ and $\\varepsilon_i\\in\\{-1,1\\}$.",
+      "id": "point-group-action",
+      "lean_fragment": "let W : Subgroup (Equiv.Perm (Fin 3 → ℤ)) :=\n    { carrier := {w | ∃ (p : Equiv.Perm (Fin 3)) (s : Fin 3 → ℤ),\n        (∀ i, s i = 1 ∨ s i = -1) ∧ ∀ x i, w x i = s i * x (p i)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $A(n)$ be the number of orbits of the full point group on the vertices at contact-graph distance $n$ from the origin of the face-centered cubic lattice.",
+      "id": "orbit-count",
+      "lean_fragment": "let A (n : ℕ) : ℕ :=\n    Nat.card (Quotient ((MulAction.orbitRel W L).comap (Subtype.val : Shell n → L)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The radius-zero shell contains the origin, so $A(0)=1$.",
+      "id": "radius-zero",
+      "lean_fragment": "let origin : L := ⟨(0 : Fin 3 → ℤ), by simp⟩\n  let d (x : L) : ℕ := contactGraph.dist origin x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Plouffe’s identity of formal power series\n\n$$\n\\sum_{n=0}^{\\infty} A(n)X^n=\\frac{1-X^5}{(1-X)(1-X^2)^2(1-X^3)}.\n$$",
+      "id": "formal-series",
+      "lean_fragment": "  (1 - PowerSeries.X) * (1 - PowerSeries.X ^ 2)^2 * (1 - PowerSeries.X ^ 3) *\n    (PowerSeries.mk fun n => (A n : ℤ)) = 1 - PowerSeries.X ^ 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distance is the minimum number of contact edges in a walk from the origin.",
+      "id": "contact-distance",
+      "lean_fragment": "let d (x : L) : ℕ := contactGraph.dist origin x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The identity is in $\\mathbb{Z}[[X]]$. The denominator is invertible because its coefficient of $X^0$ is $1$.",
+      "id": "integer-series-denominator",
+      "lean_fragment": "  (1 - PowerSeries.X) * (1 - PowerSeries.X ^ 2)^2 * (1 - PowerSeries.X ^ 3) *\n    (PowerSeries.mk fun n => (A n : ℤ)) = 1 - PowerSeries.X ^ 5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-caac1f3b2231e2469a4a71da172bab8faa3fbbfe",
+  "reading": {
+    "en": {
+      "contribution": "The formalization defines each shell by shortest contact-graph distance, counts its full point-group orbits and expresses Plouffe’s conjecture as an equality of integer formal power series after multiplication by the invertible denominator.",
+      "credit": "The formula field of OEIS A008368 credits Simon Plouffe with the conjecture. N. J. A. Sloane and J. H. Conway wrote the sequence entry. The Trureturing shell orbit theorem supplies the later formal proof for the full point group at every contact graph radius.",
+      "motivation": "Counting symmetry classes in successive contact shells gives an exact measure of how inequivalent sites are distributed around the origin of the face-centered cubic lattice.",
+      "statement": "For each $n\\geq 0$, let $A(n)$ be the number of orbits of the full point group on the vertices at contact-graph distance $n$ from the origin of the face-centered cubic lattice. Prove Plouffe’s identity of formal power series\n\n$$\n\\sum_{n=0}^{\\infty} A(n)X^n=\\frac{1-X^5}{(1-X)(1-X^2)^2(1-X^3)}.\n$$",
+      "title": "Plouffe’s generating function for face-centered cubic shell orbits"
+    },
+    "zh": {
+      "contribution": "形式化用接触图最短路距离定义壳层，按完整点群取轨道商，并乘以可逆分母，将 Plouffe 的猜想写成整数形式幂级数恒等式。",
+      "credit": "OEIS 条目 A008368 的公式栏将猜想归于 Simon Plouffe，数列条目由 N. J. A. Sloane 与 J. H. Conway 署名。Trureturing 的壳层轨道定理为完整点群在所有接触图半径上的生成函数给出了后续形式证明。",
+      "motivation": "逐层按完整点群计算面心立方晶格的接触壳层轨道，可以精确描述原点周围每个半径处有多少类对称不等价的格点。",
+      "statement": "对每个 $n\\geq 0$，令 $A(n)$ 为面心立方晶格中与原点的接触图距离恰为 $n$ 的顶点在完整点群作用下的轨道数。证明 Plouffe 的形式幂级数恒等式\n\n$$\n\\sum_{n=0}^{\\infty} A(n)X^n=\\frac{1-X^5}{(1-X)(1-X^2)^2(1-X^3)}.\n$$",
+      "title": "Plouffe 关于面心立方晶格配位壳层轨道的生成函数"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232646-9553-PlouffeFccShellOrbitGeneratingFunction",
+  "review_scope": {
+    "boundary_cases": "The origin gives one orbit at radius zero. Every denominator factor has constant coefficient one, so the quotient is defined in the formal series ring.",
+    "correspondence": {
+      "conclusion": "The integer formal series with the orbit counts as coefficients, multiplied by the prescribed denominator, equals one minus the fifth power of the series indeterminate.",
+      "correspondence": "The quotient uses exactly distance shells and restricts the orbit relation of the full group. The frozen equality is equivalent to the OEIS quotient because the denominator is a unit.",
+      "definitions": "The frozen target uses the even-sum integer lattice in three dimensions, its twelve contacts, the actual graph distance from zero, and the full signed permutation action.",
+      "hypotheses": "The radius is any natural number. The lattice parity and signed permutations are defining conditions, and formal inversion of the denominator follows from its constant coefficient one.",
+      "reviewer": "site-review-oKleYRy8VJFbRBPHO2MOnOhfSjVWI2vcuZZ17maQU_Y",
+      "scope": "The target asks for the whole conjecture for the full point group. The entry leaves the group implicit, and the full-group interpretation matches its indexed sample, including the radius where rotations alone already give a different count.",
+      "source_statement": "OEIS A008368 pairs its f.c.c. shell-orbit sequence name and zero offset with the ordinary generating function conjectured by Simon Plouffe in the FORMULA field."
+    },
+    "dependencies": "The target defines its graph, group action, shells and coefficients directly with Mathlib. The fixed Trureturing proof is separate evidence for the same equality.",
+    "domains": "Vertices are even-sum integer triples, radii and orbit counts are natural numbers, and the coefficients are cast to integers in the formal power series ring.",
+    "nonvacuity": "The contact graph has the twelve prescribed edges at each lattice point. The fixed proof records a walk to every point, and each finite-radius shell is finite by the coordinate step bounds.",
+    "preparer": "site-publication-caac1f3b2231e2469a4a71da172bab8faa3fbbfe",
+    "reviewer": "site-review-oKleYRy8VJFbRBPHO2MOnOhfSjVWI2vcuZZ17maQU_Y",
+    "source_sha256": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271",
+    "target_digest": "69a1e15236ddd881ce5b746a20298ec45da8a663be8941a53e958b8e0ce6e3f4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simon Plouffe"
+    ],
+    "locator": "OEIS A008368, FORMULA, with the sequence description and OFFSET specifying the counts and indexing",
+    "path": "README.md",
+    "prior_credit": "The FORMULA entry attributes the generating function conjecture to Simon Plouffe. The A008368 entry lists N. J. A. Sloane and J. H. Conway as its authors and links their 1997 paper on coordination sequences.",
+    "revision": "caac1f3b2231e2469a4a71da172bab8faa3fbbfe",
+    "sha256": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271"
+  },
+  "source_digest": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271",
+  "sources": {
+    "README.md": {
+      "sha256": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Algebra.Order.Archimedean.Real.Basic\nimport Mathlib.Data.Fin.Tuple.Sort\nimport Mathlib.RingTheory.PowerSeries.Expand\nimport Mathlib.RingTheory.PowerSeries.WellKnown\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let L := {x : Fin 3 → ℤ // (∑ i, x i) % 2 = 0}\n  let contactGraph : SimpleGraph L :=\n    { Adj := fun x y =>\n        (|(y.1 0 - x.1 0)| = 1 ∧ |(y.1 1 - x.1 1)| = 1 ∧ y.1 2 = x.1 2) ∨\n        (|(y.1 0 - x.1 0)| = 1 ∧ y.1 1 = x.1 1 ∧ |(y.1 2 - x.1 2)| = 1) ∨\n        (y.1 0 = x.1 0 ∧ |(y.1 1 - x.1 1)| = 1 ∧ |(y.1 2 - x.1 2)| = 1)\n      symm := ⟨by\n        intro x y h\n        simpa only [abs_sub_comm, eq_comm] using h⟩\n      loopless := ⟨by intro x h; simp at h⟩ }\n  let origin : L := ⟨(0 : Fin 3 → ℤ), by simp⟩\n  let d (x : L) : ℕ := contactGraph.dist origin x\n  let W : Subgroup (Equiv.Perm (Fin 3 → ℤ)) :=\n    { carrier := {w | ∃ (p : Equiv.Perm (Fin 3)) (s : Fin 3 → ℤ),\n        (∀ i, s i = 1 ∨ s i = -1) ∧ ∀ x i, w x i = s i * x (p i)}\n      one_mem' := ⟨1, fun _ => 1, fun _ => Or.inl rfl, by intros; simp⟩\n      mul_mem' := by\n        rintro w v ⟨p, s, hs, hw⟩ ⟨q, t, ht, hv⟩\n        refine ⟨p.trans q, fun i => s i * t (p i), ?_, ?_⟩\n        · intro i\n          rcases hs i with h | h <;> rcases ht (p i) with h' | h' <;> simp [h, h']\n        · intro x i\n          change w (v x) i = _\n          rw [hw, hv]\n          simp [mul_assoc]\n      inv_mem' := by\n        rintro w ⟨p, s, hs, hw⟩\n        refine ⟨p.symm, fun i => s (p.symm i), fun i => hs _, ?_⟩\n        intro x i\n        have h := hw (w.symm x) (p.symm i)\n        simp only [Equiv.apply_symm_apply] at h\n        change w.symm x i = _\n        rcases hs (p.symm i) with he | he <;> simp_all }\n  let norm (x : Fin 3 → ℤ) (i : Fin 3) : ℕ := (x i).natAbs\n  have parityNorm (x : Fin 3 → ℤ) :\n      (∑ i, x i) % 2 = ((∑ i, norm x i : ℕ) : ℤ) % 2 := by\n    simp only [Fin.sum_univ_three, Nat.cast_add, norm, Int.natCast_natAbs]\n    rcases le_total 0 (x 0) with h0 | h0 <;>\n      rcases le_total 0 (x 1) with h1 | h1 <;>\n        rcases le_total 0 (x 2) with h2 | h2 <;>\n          simp only [abs_of_nonneg, abs_of_nonpos, h0, h1, h2] <;> omega\n  letI : MulAction W L :=\n    { smul := fun w x => ⟨w.1 x.1, by\n        obtain ⟨p, s, hs, hw⟩ := w.2\n        have hp : norm (w.1 x.1) = norm x.1 ∘ p := by\n          funext i\n          dsimp only [norm, Function.comp_apply]\n          rw [hw]\n          rcases hs i with h | h <;> simp [h]\n        rw [parityNorm, hp]\n        simp only [Function.comp_apply]\n        rw [Equiv.sum_comp, ← parityNorm]\n        exact x.2⟩\n      one_smul := fun x => Subtype.ext (by rfl)\n      mul_smul := fun w v x => Subtype.ext (by rfl) }\n  let Shell (n : ℕ) := {x : L // d x = n}\n  let A (n : ℕ) : ℕ :=\n    Nat.card (Quotient ((MulAction.orbitRel W L).comap (Subtype.val : Shell n → L)))\n  (1 - PowerSeries.X) * (1 - PowerSeries.X ^ 2)^2 * (1 - PowerSeries.X ^ 3) *\n    (PowerSeries.mk fun n => (A n : ℤ)) = 1 - PowerSeries.X ^ 5\n",
+    "state": "preparing",
+    "target_digest": "69a1e15236ddd881ce5b746a20298ec45da8a663be8941a53e958b8e0ce6e3f4"
+  },
+  "target_id": "proposition"
+}
