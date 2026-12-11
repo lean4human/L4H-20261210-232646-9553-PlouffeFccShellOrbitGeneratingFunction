@@ -24,6 +24,30 @@
           "value": "该恒等式枚举面心立方晶格各配位壳层中按完整点群区分的格点轨道。其系数给出每个壳层半径对应的精确轨道数。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin gives one orbit at radius zero. Every denominator factor has constant coefficient one, so the quotient is defined in the formal series ring.",
+        "correspondence": {
+          "conclusion": "The integer formal series with the orbit counts as coefficients, multiplied by the prescribed denominator, equals one minus the fifth power of the series indeterminate.",
+          "correspondence": "The quotient uses exactly distance shells and restricts the orbit relation of the full group. The frozen equality is equivalent to the OEIS quotient because the denominator is a unit.",
+          "definitions": "The frozen target uses the even-sum integer lattice in three dimensions, its twelve contacts, the actual graph distance from zero, and the full signed permutation action.",
+          "hypotheses": "The radius is any natural number. The lattice parity and signed permutations are defining conditions, and formal inversion of the denominator follows from its constant coefficient one.",
+          "reviewer": "site-review-oKleYRy8VJFbRBPHO2MOnOhfSjVWI2vcuZZ17maQU_Y",
+          "scope": "The target asks for the whole conjecture for the full point group. The entry leaves the group implicit, and the full-group interpretation matches its indexed sample, including the radius where rotations alone already give a different count.",
+          "source_statement": "OEIS A008368 pairs its f.c.c. shell-orbit sequence name and zero offset with the ordinary generating function conjectured by Simon Plouffe in the FORMULA field."
+        },
+        "dependencies": "The target defines its graph, group action, shells and coefficients directly with Mathlib. The fixed Trureturing proof is separate evidence for the same equality.",
+        "domains": "Vertices are even-sum integer triples, radii and orbit counts are natural numbers, and the coefficients are cast to integers in the formal power series ring.",
+        "evidence": {
+          "audit_sha256": "2854d01e020df9bab831bfaed74cea27e87cf27aaaddb723edd382690d476dc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40b05b2862cc2ef6d75a83c62db02c9873f7d97c0d8ed9d088e6854893920476"
+        },
+        "nonvacuity": "The contact graph has the twelve prescribed edges at each lattice point. The fixed proof records a walk to every point, and each finite-radius shell is finite by the coordinate step bounds.",
+        "preparer": "site-publication-caac1f3b2231e2469a4a71da172bab8faa3fbbfe",
+        "reviewer": "site-review-oKleYRy8VJFbRBPHO2MOnOhfSjVWI2vcuZZ17maQU_Y",
+        "source_sha256": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271",
+        "target_digest": "69a1e15236ddd881ce5b746a20298ec45da8a663be8941a53e958b8e0ce6e3f4"
+      },
       "source": {
         "authors": [
           "Simon Plouffe"
@@ -34,7 +58,7 @@
         "revision": "caac1f3b2231e2469a4a71da172bab8faa3fbbfe",
         "sha256": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "69a1e15236ddd881ce5b746a20298ec45da8a663be8941a53e958b8e0ce6e3f4"
     }
   }
