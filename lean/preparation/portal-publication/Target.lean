@@ -48,7 +48,7 @@ def wishpool_target_prop : Prop :=
       rcases le_total 0 (x 1) with h1 | h1 <;>
         rcases le_total 0 (x 2) with h2 | h2 <;>
           simp only [abs_of_nonneg, abs_of_nonpos, h0, h1, h2] <;> omega
-  letI : MulAction W L :=
+  let latticeAction : MulAction W L :=
     { smul := fun w x => ⟨w.1 x.1, by
         obtain ⟨p, s, hs, hw⟩ := w.2
         have hp : norm (w.1 x.1) = norm x.1 ∘ p := by
@@ -64,6 +64,7 @@ def wishpool_target_prop : Prop :=
       mul_smul := fun w v x => Subtype.ext (by rfl) }
   let Shell (n : ℕ) := {x : L // d x = n}
   let A (n : ℕ) : ℕ :=
-    Nat.card (Quotient ((MulAction.orbitRel W L).comap (Subtype.val : Shell n → L)))
+    Nat.card (Quotient ((@MulAction.orbitRel (↥W) L inferInstance latticeAction).comap
+      (Subtype.val : Shell n → L)))
   (1 - PowerSeries.X) * (1 - PowerSeries.X ^ 2)^2 * (1 - PowerSeries.X ^ 3) *
     (PowerSeries.mk fun n => (A n : ℤ)) = 1 - PowerSeries.X ^ 5
