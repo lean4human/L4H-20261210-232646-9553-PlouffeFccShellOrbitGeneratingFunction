@@ -31,11 +31,11 @@
         "locator": "OEIS A008368, FORMULA, with the sequence description and OFFSET specifying the counts and indexing",
         "path": "README.md",
         "prior_credit": "The FORMULA entry attributes the generating function conjecture to Simon Plouffe. The A008368 entry lists N. J. A. Sloane and J. H. Conway as its authors and links their 1997 paper on coordination sequences.",
-        "revision": "caac1f3b2231e2469a4a71da172bab8faa3fbbfe",
-        "sha256": "c88d5faed1e8037e276aaeedb02110333d16078a1acbf9f829b86a843e4e2271"
+        "revision": "b805d82d073f69b0fdb35d5c2114cf5cb6abcd69",
+        "sha256": "fceb2e8a2634e3cee559eb7c35b7f56d348423e0b530679b1d21315d9dd1a04c"
       },
       "state": "preparing",
-      "target_digest": "69a1e15236ddd881ce5b746a20298ec45da8a663be8941a53e958b8e0ce6e3f4"
+      "target_digest": "6cfce3c4f5c05368d29ef994a3be3fbcca3358b1998dbc2dfc601bf9c83e64d1"
     }
   }
 }
